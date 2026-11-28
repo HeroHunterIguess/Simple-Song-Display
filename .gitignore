@@ -219,3 +219,7 @@ __marimo__/
 
 # Random
 Simple_Song_Display_icon.png
+
+# Reference files
+client/reference.py
+server/reference.py
