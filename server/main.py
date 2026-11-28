@@ -61,6 +61,8 @@ def main():
         # Stop server
         except KeyboardInterrupt:
             print("\nStopping server...")
+            server_socket.close()
+            client_socket.close()
             break
 
 main()
