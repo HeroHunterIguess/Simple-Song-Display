@@ -104,7 +104,7 @@ if [ $SERVICE == "y" ]; then
     sudo mv $SERVICE_SOURCE /etc/systemd/system/simple-song-display.service
     echo ""
     echo "This service has not auto started, either restart your device or run the following:"
-    echo "sudo systemd start simple-song-display"
+    echo "sudo systemctl start simple-song-display"
     echo ""
 else
     echo "A systemd service will NOT be created."
