@@ -74,7 +74,7 @@ The client end for Simple Song Display features a configuration file called `con
 `config.py` features variables to control fonts, font sizes, padding values, heights of different elements, colors, as well as other values. The default config was made to look normal and as good as I could make it, but you can probably make it better (or worse). If you remove any variables from the config file it will cause errors and the program will not run. 
 
 ## Bugs/issues
-
+- Untested music players may cause issues with the data or could cause crashes. 
 - Not all data transfers happen at the exact same time, so the position/time indicator may update slightly inconsistently.
 - The server can only handle a single client at a time - in the future it should be adapted to handle multiple... especially for testing while still connected on the external display.
 - The program may have major issues or crash if an image in the config does not load (or is missing any variables).
