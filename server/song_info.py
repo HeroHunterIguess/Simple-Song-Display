@@ -12,16 +12,21 @@ def get_current_playing():
         # Get position and song metadata
         position = subprocess.run(["playerctl", f"--player={reference.source_one},{reference.source_two}", "position"], capture_output=True, text=True, timeout=1).stdout.strip() 
         metadata = subprocess.run(["playerctl", f"--player={reference.source_one},{reference.source_two}", "metadata", "--format", "{{title}}\t{{artist}}\t{{mpris:artUrl}}\t{{mpris:length}}"], capture_output=True, text=True, timeout=1).stdout.strip()
+        status = subprocess.run(["playerctl", f"--player={reference.source_one},{reference.source_two}", "status"], capture_output=True, text=True, timeout=1).stdout.strip()
         album = "" # Seperately define album in case there isnt one specified
         album = subprocess.run(["playerctl", f"--player={reference.source_one},{reference.source_two}", "metadata", "--format", "{{album}}"], capture_output=True, text=True, timeout=1).stdout.strip() 
 
+        # If nothing is playing, set it all to null_data
         if metadata == "":
             title = "null_data"
             artist = "null_data"
             artURL = "null_data"
             length = "null_data"
             album = "null_data"
+            position = "null_data"
+        # Set correct metadata
         else:
+            status = (status == "Playing")
             title, artist, artURL, length = metadata.split("\t")
 
         # Convert length to seconds
@@ -29,7 +34,7 @@ def get_current_playing():
             length = int(length) / 1000000
 
         # Save and return good data
-        last_good_data = (title, artist, artURL, length, album, position)
+        last_good_data = (status, title, artist, artURL, album, length, position)
         return last_good_data
         
     # Return last good data if subprocess times out
@@ -38,18 +43,38 @@ def get_current_playing():
 
         if last_good_data is not None:
             return last_good_data
-        return "", "", "", "", "", ""
 
-# Setup/format information
-def setup_current_info(is_playing):
-    title, artist, artURL, length, album, position = get_current_playing()
+# Data format in song_data & last_song_data:
+# paused, title, artist, artURL, album, length, position
+# 
+# Get song information and create the packet to send
+def format_data(song_data, last_song_data):
+    # If its a new song
+    if song_data[1] != last_song_data[1]:
+        packet="s\n"
+        packet+=str(song_data[0])+"\n"
+        packet+=str(song_data[1])+"\n"
+        packet+=song_data[2]+"\n"
+        packet+=song_data[3]+"\n"
+        packet+=song_data[4]+"\n"
+        packet+=str(song_data[5])+"\n" # In case user instantly pauses
+        packet+=str(song_data[6])+"\n" # In case user instantly skips through
+        return packet
+    
+    # Paused/unpaused
+    if song_data[0] != last_song_data[0]:
+        packet="p\n"
+        if song_data[0] == 0:
+            packet+="False"
+        else:
+            packet+="True"
+    else:
+        return ""
 
-    final_info = title+"\n"
-    final_info += artist+"\n"
-    final_info += artURL+"\n"
-    final_info += str(length)+"\n"
-    final_info += str(is_playing)+"\n"
-    final_info += album+"\n"
-    final_info += str(position)+"\n"
+    if last_song_data[6] != "null_data":
+        if float(song_data[6]) > float(last_song_data[6])+1:
+            packet="n\n"
+            packet+=str(song_data[6])+"\n"
+            packet+=str(song_data[0])+"\n" # In case user instantly pauses
 
-    return final_info
+    return packet
