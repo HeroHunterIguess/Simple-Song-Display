@@ -2,15 +2,7 @@
 ### This gets currently playing song info and sends it to a client ###
 
 
-import subprocess, time, socket, song_info, reference
-
-def stop_server(client_socket, server_socket):
-    try:
-        client_socket.send("o".encode("utf-8"))
-        client_socket.close()
-        server_socket.close()
-    except BrokenPipeError as err:
-        print("Client already offline")
+import subprocess, time, socket, utils, reference
 
 def main():
     # Setup server vars
@@ -41,10 +33,10 @@ def main():
 
             while True:
                 # Get all relevant info about current song
-                song_data = [*song_info.get_current_playing()]
+                song_data = [*utils.get_current_playing()]
 
                 # Format data into the correct packet
-                info = song_info.format_data(song_data, last_song_data)
+                info = utils.format_data(song_data, last_song_data)
                 last_song_data = song_data
 
                 # Try to send data
