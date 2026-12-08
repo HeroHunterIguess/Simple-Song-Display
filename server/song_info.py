@@ -49,6 +49,8 @@ def get_current_playing():
 # 
 # Get song information and create the packet to send
 def format_data(song_data, last_song_data):
+    packet = ""
+
     # If its a new song
     if song_data[1] != last_song_data[1]:
         packet="s\n"
@@ -60,19 +62,9 @@ def format_data(song_data, last_song_data):
         packet+=str(song_data[5])+"\n" # In case user instantly pauses
         packet+=str(song_data[6])+"\n" # In case user instantly skips through
         return packet
-    
-    # Paused/unpaused
-    if song_data[0] != last_song_data[0]:
-        packet="p\n"
-        if song_data[0] == 0:
-            packet+="False"
-        else:
-            packet+="True"
-    else:
-        return ""
 
     if last_song_data[6] != "null_data":
-        if float(song_data[6]) > float(last_song_data[6])+1:
+        if ((float(song_data[6]) > float(last_song_data[6])+1) or (float(song_data[6]) < float(last_song_data[6])-1)) or song_data[0] != last_song_data[0]:
             packet="n\n"
             packet+=str(song_data[6])+"\n"
             packet+=str(song_data[0])+"\n" # In case user instantly pauses

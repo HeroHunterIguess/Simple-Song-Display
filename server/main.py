@@ -14,7 +14,7 @@ def main():
     server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     host = "0.0.0.0"
     #port = 7463
-    port=9000 # for testing
+    port=9002 # for testing
 
     # Try to start server
     try:
@@ -61,11 +61,15 @@ def main():
         # Stop server
         except KeyboardInterrupt as err:
             print("\nStopping server... ")
-            stop_server(client_socket, server_socket)
+            try: stop_server(client_socket, server_socket)
+            except UnboundLocalError as err:
+                print("`client_socket` never bound. Stopping anyways.")
             break
         except Exception as err:
             print("\nAn error has occured, stopping server:",str(err))
-            stop_server(client_socket, server_socket)
+            try: stop_server(client_socket, server_socket)
+            except UnboundLocalError as err:
+                print("client_socket not bound. Stopping.")
             break
 
 main()

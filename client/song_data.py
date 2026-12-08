@@ -12,4 +12,4 @@ class song:
     album_cover_image: str = ""
     position: str = ""
     length: str = ""
-    is_playing: bool = False
+    is_playing: str = ""

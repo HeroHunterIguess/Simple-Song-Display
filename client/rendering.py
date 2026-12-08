@@ -83,8 +83,8 @@ def render(screen, song):
     song_position_seconds = float(song.position)
     song_length_seconds = float(song.length)
 
-    song.position = utils.format_time(song.position)
-    song.length = utils.format_time(song.length)
+    song_position_formatted = utils.format_time(song.position) 
+    song_length_formatted = utils.format_time(song.length)
 
     # Get album cover image
     try:
@@ -136,9 +136,9 @@ def render(screen, song):
     if c.legacy_position:
         # Just display current time / total length
         
-        position_surface = secondary_font.render(song.position + " / " + song.length, True, c.secondary_text_color)
+        position_surface = secondary_font.render(song_position_formatted + " / " + song_length_formatted, True, c.secondary_text_color)
         screen.blit(position_surface, (
-            c.display_size[0] / 2 - (secondary_font.size(song.position+" / "+song.length)[0] / 2), 
+            c.display_size[0] / 2 - (secondary_font.size(song_position_formatted+" / "+song_length_formatted)[0] / 2), 
             c.spacing_four
         ))
     else:
@@ -146,18 +146,18 @@ def render(screen, song):
         screen_center = c.display_size[0] / 2
         bar_width = c.progress_bar_width * c.display_size[0]
 
-        current_position_x = screen_center - (bar_width / 2) - c.progress_bar_text_padding - secondary_font.size(song.position)[0]
+        current_position_x = screen_center - (bar_width / 2) - c.progress_bar_text_padding - secondary_font.size(song_position_formatted)[0]
         total_length_x = screen_center + (bar_width / 2) + c.progress_bar_text_padding
 
         # Draw current position
-        position_text_surface = secondary_font.render(song.position, True, c.secondary_text_color)
+        position_text_surface = secondary_font.render(song_position_formatted, True, c.secondary_text_color)
         screen.blit(position_text_surface, (
             current_position_x, 
             c.spacing_four
         ))
 
         # Draw total song length
-        total_length_surface = secondary_font.render(song.length, True, c.secondary_text_color)
+        total_length_surface = secondary_font.render(song_length_formatted, True, c.secondary_text_color)
         screen.blit(total_length_surface, (
             total_length_x, 
             c.spacing_four
@@ -168,7 +168,7 @@ def render(screen, song):
         position_pixels = bar_width * position_percentage
 
         left = screen_center - (bar_width / 2)
-        top = c.spacing_four + (secondary_font.size(song.position)[1] / 4)
+        top = c.spacing_four + (secondary_font.size(song_position_formatted)[1] / 4)
 
         # Draw progress background
         pygame.draw.rect(screen, c.progress_background, (left, top, bar_width, c.progress_bar_thickness), 0, c.progress_bar_rounding)
@@ -260,7 +260,7 @@ def convert_screen_format_and_draw(screen):
         fb.write(screen.convert(16, 0).get_buffer())
 
 # Decide which drawing mode and show it
-def decide_mode(screen, direct):
+def decide_mode_and_draw(screen, direct):
     if direct:
         # Convert rendered surface to framebuffer and draw
         convert_screen_format_and_draw(screen)
