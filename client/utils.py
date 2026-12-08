@@ -26,6 +26,24 @@ def parse_info(data):
         
     return song
 
+# Server sends seven newline-terminated fields per update.
+# TCP can split or merge those updates, so a recv chunk is not a message.
+def take_latest_complete_message(buffer):
+    fields_per_message = 7
+    lines = buffer.split(b"\n")
+    complete_line_count = len(lines) - 1
+    message_count = complete_line_count // fields_per_message
+
+    if message_count == 0:
+        return None, buffer
+
+    # Keep only the newest full update so a queued burst does not lag the display.
+    start = (message_count - 1) * fields_per_message
+    end = message_count * fields_per_message
+    message = b"\n".join(lines[start:end]) + b"\n"
+    remaining = b"\n".join(lines[end:])
+    return message.decode("utf-8"), remaining
+
 # Format time in seconds into minutes:seconds
 def format_time(seconds):
     if seconds == "":

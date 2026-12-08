@@ -46,7 +46,7 @@ def main():
 
                 # Try to send data
                 try: 
-                    client_socket.send(info.encode("utf-8"))
+                    client_socket.sendall(info.encode("utf-8"))
                 # End loop if client disconnects
                 except ConnectionResetError as err:
                     print("Client disconnected: " + str(err))

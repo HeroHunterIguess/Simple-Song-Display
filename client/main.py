@@ -93,12 +93,25 @@ def main():
             # Begin main loop
             utils.log_output("Beginning update loop...")
 
+            # Hold bytes that are not yet seven complete fields.
+            # A title can be split across recvs ("surviva" then "l").
+            pending_data = b""
+
             while running:
                 try:
                     # Recieve data
-                    data = client_socket.recv(1024).decode("utf-8")
+                    chunk = client_socket.recv(1024)
                 except socket.timeout:
                     continue
+
+                if chunk == b"":
+                    data = ""
+                else:
+                    pending_data += chunk
+                    data, pending_data = utils.take_latest_complete_message(pending_data)
+                    # Wait for the rest of this update instead of parsing a fragment.
+                    if data is None:
+                        continue
                 
                 if c.output_transfer_info:
                     utils.log_output(f"Recieved data:\n{data}\n")
