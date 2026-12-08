@@ -5,9 +5,12 @@
 import subprocess, time, socket, song_info, reference
 
 def stop_server(client_socket, server_socket):
-    client_socket.send("o".encode("utf-8"))
-    client_socket.close()
-    server_socket.close()
+    try:
+        client_socket.send("o".encode("utf-8"))
+        client_socket.close()
+        server_socket.close()
+    except BrokenPipeError as err:
+        print("Client already offline")
 
 def main():
     # Setup server vars
