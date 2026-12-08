@@ -41,7 +41,7 @@ Both the client and server install into `~/simple_song_display`.
 The server hosts a TCP socket on port 7463, where it transmits data to a singular client. Subsequent clients will be unable to connect to the server. 
 
 The server end uses `playerctl` to periodically get information (metadata, position, and if the song is paused) about the currently played song. 
-This data then is formatted and sent over a TCP socket. This loop completes every 0.4 seconds to continually update the available information for the client.
+This data then is formatted and sent over a TCP socket. The server checks the data every 0.4 seconds, but only sends information if something other than the position has changed (unless the position has changed by more than 1 second, then it resends position info as well). 
 Each loop completes 4 `playerctl` calls: 2 metadata calls, status, and position. These calls all check the designated player sources set in `reference.py` when installing the program. There are two metadata calls, because album needs to be set separately since certain players do not specify it.  
 
 ### Client:
