@@ -13,8 +13,7 @@ def main():
     # Setup server vars
     server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     host = "0.0.0.0"
-    #port = 7463
-    port=9002 # for testing
+    port = 7463
 
     # Try to start server
     try:

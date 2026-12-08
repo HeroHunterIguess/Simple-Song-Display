@@ -50,8 +50,7 @@ if os.path.exists(f"/home/{username}/stop_display"):
 def main():
     # Establish server connection
     host = socket.gethostbyname(reference.server_hostname)
-    #port = 7463
-    port=9002 # for testing
+    port = 7463
 
     # Attempt to stop blinking console cursor
     if direct:
