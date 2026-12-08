@@ -57,13 +57,13 @@ def main():
             print("\nStopping server... ")
             try: stop_server(client_socket, server_socket)
             except UnboundLocalError as err:
-                print("`client_socket` never bound. Stopping anyways.")
+                print("`client_socket` not bound. Was stopping anyways.")
             break
         except Exception as err:
             print("\nAn error has occured, stopping server:",str(err))
             try: stop_server(client_socket, server_socket)
             except UnboundLocalError as err:
-                print("client_socket not bound. Stopping.")
+                print("`client_socket` not bound. Was stopping anyways.")
             break
 
 main()
