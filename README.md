@@ -32,6 +32,10 @@ The client installer will require the username of the computer that runs the ser
 
 Both the client and server install into `~/simple_song_display`.
 
+### Uninstaller
+
+`uninstall.sh` can be used to remove the program files, as well as the systemd services. This script can be run on both the server and client, and will uninstall either one. 
+
 ### Server:
 
 The server hosts a TCP socket on port 7463, where it transmits data to a singular client. Subsequent clients will be unable to connect to the server. 
@@ -50,10 +54,6 @@ If there is no server with the given IP available when the client starts, it wil
 Once connected to the server the client begins the main update loop where it retrieves the song data, and uses `pygame` to create a window and display song information. This display is customizable via the `config.py` file in the client code. This display can be stopped by creating a blank file named `stop_display` in the home directory (if the display is in DirectDraw mode). 
 
 If the server goes offline, then the client will display the clock/no media screen. It will only update once every 30 seconds so the clock will be more off than it usually is. When the server comes back it may take up to 30 seconds to reconnect as it only attempts to connect every 30 seconds. 
-
-### Uninstaller
-
-`uninstall.sh` can be used to remove the program files, as well as the systemd services. This script can be run on both the server and client, and will uninstall either one. 
 
 ### Display
 
