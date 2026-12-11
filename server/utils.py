@@ -75,7 +75,6 @@ def format_data(song_data, last_song_data):
 def stop_server(client_socket, server_socket):
     try:
         client_socket.send("o".encode("utf-8"))
-        client_socket.close()
         server_socket.close()
     except BrokenPipeError as err:
         print("Client already offline")

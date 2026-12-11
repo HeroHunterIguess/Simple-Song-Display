@@ -79,3 +79,4 @@ def wait_and_draw(screen, direct):
                 return False
 
         time.sleep(1)
+    return True
