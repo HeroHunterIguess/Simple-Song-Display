@@ -27,6 +27,7 @@ def main():
         try:
             # Accept client connecting
             client_socket, address = server_socket.accept()
+            client_socket.settimeout(0.4)
             print("Connected to by address:", str(address))
 
             last_song_data = [""] * 6
@@ -40,16 +41,24 @@ def main():
                 last_song_data = song_data
 
                 # Try to send data
-                try: 
-                    if info != "":
+                if info != "":
+                    try: 
                         client_socket.send(info.encode("utf-8"))
-                # End loop if client disconnects
-                except Exception as err:
-                    print("Data failed to send:", str(err))
-                    break
-
-                # Wait until checking information again
-                time.sleep(0.4) 
+                    # End loop if client disconnects
+                    except Exception as err:
+                        print("Data failed to send:", str(err))
+                        break
+                
+                # Detect client disconnection
+                try:
+                    if client_socket.recv(1024) == b"":
+                        print("Client disconnected")
+                        break  
+                except socket.timeout:
+                    pass # Continue as normal
+                except OSError:
+                    print("Client disconnected")
+                    break # Any socket related error killing the client
 
 
         # Stop server

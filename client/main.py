@@ -148,14 +148,13 @@ def main():
                 next_cycle += 0.5
                 time.sleep(max(0, next_cycle - time.monotonic()))
 
-
+            client_socket.close()
+            
         # Close client
         except KeyboardInterrupt:
             utils.log_output("Client closing from keyboard interrupt.")
             client_socket.close()
             break
-            
-    client_socket.close()
 
 
 main()
