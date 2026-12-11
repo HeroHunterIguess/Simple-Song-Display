@@ -1,30 +1,31 @@
 ### Util functions ###
 
 
-import io, song_data, subprocess, config as c
+import io, song_data, rendering, subprocess, pygame, time, config as c
 
-# Parse song metadata into song object
-def parse_info(data):
-    # Initialize song
-    song = song_data.song()
+song = song_data.song("null_data", "null_data", "null_data", "null_data", "null_data", "null_data", "null_data")
 
-    # If it isnt real then make title empty
-    if data == "":
-        log_output("Data is null - using blank data")
-        song.title = ""
-    else:
-        # If song is real
-        # Split data into individual values
-        buffer = io.StringIO(data)
+# Parse updated data to save song info
+def parse_info(data, song):
+    buffer = io.StringIO(data)
+    
+    # If its full song information
+    if data[0] == "s":
+        buffer.readline()
+        song.is_playing = buffer.readline().strip()
         song.title = buffer.readline().strip()
         song.artist = buffer.readline().strip()
         song.album_cover_image = buffer.readline().strip()
-        song.length = buffer.readline().strip()
-        song.is_playing = buffer.readline().strip()
         song.album = buffer.readline().strip()
+        song.length = buffer.readline().strip()
         song.position = buffer.readline().strip()
-        
-    return song
+        song.position = float(song.position) if song.position != "null_data" else 0
+    elif data[0] == "n":
+        buffer.readline()
+        song.position = buffer.readline().strip()
+        song.position = float(song.position) if song.position != "null_data" else 0
+        song.is_playing = buffer.readline().strip()
+
 
 # Format time in seconds into minutes:seconds
 def format_time(seconds):
@@ -58,11 +59,24 @@ def log_output(message):
             print(message)
 
 # Truncate song information
-def truncate_text(song):
-    if len(song.title) > c.title_truncation_length:
-        song.title = song.title[0:c.title_truncation_length] + ".."
+def truncate_text(song_info):
+    if len(song_info.title) > c.title_truncation_length:
+        song_info.title = song_info.title[0:c.title_truncation_length] + ".."
     
-    if len(song.artist) > c.info_truncation_length:
-        song.artist = song.artist[0:c.info_truncation_length] + ".."
-    if len(song.album) > c.info_truncation_length:
-        song.album = song.album[0:c.info_truncation_length] + ".."
+    if len(song_info.artist) > c.info_truncation_length:
+        song_info.artist = song_info.artist[0:c.info_truncation_length] + ".."
+    if len(song_info.album) > c.info_truncation_length:
+        song_info.album = song_info.album[0:c.info_truncation_length] + ".."
+
+def wait_and_draw(screen, direct):
+    for i in range(c.retry_timer):
+        rendering.no_media(screen)
+        rendering.decide_mode_and_draw(screen, direct)
+        
+        # Ensure events are properly handled
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                return False
+
+        time.sleep(1)
+    return True

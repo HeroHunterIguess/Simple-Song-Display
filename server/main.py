@@ -2,7 +2,7 @@
 ### This gets currently playing song info and sends it to a client ###
 
 
-import subprocess, time, socket, song_info, reference
+import subprocess, time, socket, utils, reference
 
 def main():
     # Setup server vars
@@ -19,7 +19,7 @@ def main():
     
     server_socket.listen(5)
 
-    print("Server started on port: " + str(port))
+    print("Server started on port:", str(port))
 
 
     # Info loop
@@ -27,42 +27,52 @@ def main():
         try:
             # Accept client connecting
             client_socket, address = server_socket.accept()
-            print("Connected to by address: " + str(address))
+            client_socket.settimeout(0.4)
+            print("Connected to by address:", str(address))
 
-            # Loop getting song info
+            last_song_data = [""] * 6
+
             while True:
-                
-                try:
-                    # Check what is actively playing based on chosen player sources
-                    status = subprocess.run(["playerctl", f"--player={reference.source_one},{reference.source_two}", "status"], capture_output=True, text=True, timeout=1).stdout.strip()
-                except subprocess.TimeoutExpired:
-                    status = ""
-                
-                # Assign variable based on if media is playing or paused
-                is_playing = (status == "Playing")
+                # Get all relevant info about current song
+                song_data = [*utils.get_current_playing()]
 
-                # Format song information
-                info = song_info.setup_current_info(is_playing)
+                # Format data into the correct packet
+                info = utils.format_data(song_data, last_song_data)
+                last_song_data = song_data
 
                 # Try to send data
-                try: 
-                    client_socket.send(info.encode("utf-8"))
-                # End loop if client disconnects
-                except ConnectionResetError as err:
-                    print("Client disconnected: " + str(err))
-                    break
-                except BrokenPipeError as err:
-                    print("BROKEN PIPE: client likely disconnected:", err)
-                    break
+                if info != "":
+                    try: 
+                        client_socket.send(info.encode("utf-8"))
+                    # End loop if client disconnects
+                    except Exception as err:
+                        print("Data failed to send:", str(err))
+                        break
                 
-                time.sleep(0.4)
-        
+                # Detect client disconnection
+                try:
+                    if client_socket.recv(1024) == b"":
+                        print("Client disconnected")
+                        break  
+                except socket.timeout:
+                    pass # Continue as normal
+                except OSError:
+                    print("Client disconnected")
+                    break # Any socket related error killing the client
+
 
         # Stop server
-        except KeyboardInterrupt:
-            print("\nStopping server...")
-            server_socket.close()
-            client_socket.close()
+        except KeyboardInterrupt as err:
+            print("\nStopping server... ")
+            try: utils.stop_server(client_socket, server_socket)
+            except UnboundLocalError as err:
+                print("`client_socket` not bound. Was stopping anyways.")
+            break
+        except Exception as err:
+            print("\nAn error has occured, stopping server:",str(err))
+            try: utils.stop_server(client_socket, server_socket)
+            except UnboundLocalError as err:
+                print("`client_socket` not bound. Was stopping anyways.")
             break
 
 main()

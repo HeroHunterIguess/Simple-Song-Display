@@ -32,7 +32,7 @@ legacy_position = False # When enabled the progress bar is not shown, the time i
 progress_bar_width = 0.4 # Percentage of screen width, 0-1
 progress_bar_text_padding = 9
 progress_bar_thickness = 8
-progress_bar_rounding = 3
+progress_bar_rounding = 2
 
 progress_background = (40,40,40) # Progress bar background color
 progress_filled = (205,205,205) # Filled in song progress bar color
@@ -92,10 +92,12 @@ no_media_message = "No media." # Disregarded if no_media_clock is true
 ### Misc                  ###
 #############################
 
-title_truncation_length = 38 # Length of a song title of text before its cut off 
+title_truncation_length = 36 # Length of a song title of text before its cut off 
 info_truncation_length = 54 # Length of info before its cut off
 
 pause_icon = "https://raylees-void.neocities.org/image_storage/paused.png"
 paused_darkening = 140
+
+retry_timer = 30 # Seconds between server connection attempts
 
 # log_file = "/home/herohunter/Everything/simple_song_display_log.txt"

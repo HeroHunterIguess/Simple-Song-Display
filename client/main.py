@@ -5,7 +5,7 @@
 # Initial imports
 import os, subprocess, utils, reference, config as c
 
-# Get username 
+# Get username
 username = str(subprocess.run("whoami", shell=True, capture_output=True, text=True).stdout.strip())
 
 # Setup stuff based on display mode
@@ -36,6 +36,8 @@ try:
     pygame.display.set_icon(icon)
 except pygame.error:
     utils.log_output("Failed to load window icon.")
+except FileNotFoundError:
+    utils.log_output("Window icon image not found.")
 
 # Initialize current song
 current_song = song_data.song()
@@ -54,7 +56,7 @@ def main():
     if direct:
         utils.log_output("Stopping cursor blink...")
         utils.stop_cursor_blink()
-    
+
     # Reset log file
     if c.output:
         with open(c.log_file, "w") as f:
@@ -71,7 +73,7 @@ def main():
             utils.log_output("Attemping to connect to " + host)
             try: 
                 client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-                client_socket.settimeout(2.0)
+                client_socket.settimeout(0.25)
 
                 client_socket.connect((host, port))
 
@@ -83,28 +85,18 @@ def main():
                 utils.log_output(f"Server not found: {err}")
                 utils.log_output("Waiting 30 seconds before trying again.")
 
-                rendering.no_media(screen)
-                rendering.decide_mode(screen, direct)
-
                 # Wait before retrying
-                time.sleep(30)
+                running = utils.wait_and_draw(screen, direct)
+                if not running: 
+                    break
 
         try:
             # Begin main loop
             utils.log_output("Beginning update loop...")
+            last_tick = time.monotonic()
+            next_cycle = time.monotonic()
 
             while running:
-                try:
-                    # Recieve data
-                    data = client_socket.recv(1024).decode("utf-8")
-                except socket.timeout:
-                    continue
-                
-                if c.output_transfer_info:
-                    utils.log_output(f"Recieved data:\n{data}\n")
-
-                # Parse metadata about current song
-                current_song = utils.parse_info(data)
 
                 # External shutdown condition
                 if os.path.exists(f"/home/{username}/stop_display"):
@@ -113,40 +105,56 @@ def main():
 
                 # Make window closeable w/ space on pc
                 for event in pygame.event.get():
-                    if event.type == pygame.KEYDOWN:
-                        if event.key == pygame.K_SPACE:
-                            utils.log_output("Shutting down.")
-                            running = False
+                    if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
+                        utils.log_output("Shutting down.")
+                        running = False
                     # Close with quit/x
                     if event.type == pygame.QUIT:
                         running = False
-                
+
                 # Close instantly instead of finishing loop
-                if running == False:
-                    break
+                if running == False: break
+
+                try: # Recieve data
+                    data = client_socket.recv(1024).decode("utf-8")
+                except socket.timeout:
+                    data = "x"
+
+                # Parse metadata about current song
+                utils.parse_info(data, current_song)
 
                 # Draw on screen
                 screen.fill(c.background_color)
 
                 if current_song.title == "null_data":
                     rendering.no_media(screen)
-                elif current_song.title == "":
-                    utils.log_output("Server stopped sending packets: disconnecting.")
+                elif data == "o":
+                    utils.log_output("Server sent disconnect packet, disconnecting.")
                     break
                 else:
                     rendering.render(screen, current_song)
 
-                time.sleep(0.4)
+                rendering.decide_mode_and_draw(screen, direct)
 
-                rendering.decide_mode(screen, direct)
+                if c.output_transfer_info:
+                    utils.log_output(f"Recieved data:\n{data}\n")
 
+                # Finish cycle
+                now = time.monotonic()
+                if current_song.is_playing == "True":
+                    current_song.position += now - last_tick
+                last_tick = now
 
+                next_cycle += 0.5
+                time.sleep(max(0, next_cycle - time.monotonic()))
+
+            client_socket.close()
+            
         # Close client
         except KeyboardInterrupt:
             utils.log_output("Client closing from keyboard interrupt.")
+            client_socket.close()
             break
-        
-    client_socket.close()
 
 
 main()

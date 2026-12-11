@@ -32,12 +32,16 @@ The client installer will require the username of the computer that runs the ser
 
 Both the client and server install into `~/simple_song_display`.
 
+### Uninstaller
+
+`uninstall.sh` can be used to remove the program files, as well as the systemd services. This script can be run on both the server and client, and will uninstall either one. 
+
 ### Server:
 
 The server hosts a TCP socket on port 7463, where it transmits data to a singular client. Subsequent clients will be unable to connect to the server. 
 
 The server end uses `playerctl` to periodically get information (metadata, position, and if the song is paused) about the currently played song. 
-This data then is formatted and sent over a TCP socket. This loop completes every 0.4 seconds to continually update the available information for the client.
+This data then is formatted and sent over a TCP socket. The server checks the data every 0.4 seconds, but only sends information if something other than the position has changed (unless the position has changed by more than 1 second, then it resends position info as well). 
 Each loop completes 4 `playerctl` calls: 2 metadata calls, status, and position. These calls all check the designated player sources set in `reference.py` when installing the program. There are two metadata calls, because album needs to be set separately since certain players do not specify it.  
 
 ### Client:
@@ -50,10 +54,6 @@ If there is no server with the given IP available when the client starts, it wil
 Once connected to the server the client begins the main update loop where it retrieves the song data, and uses `pygame` to create a window and display song information. This display is customizable via the `config.py` file in the client code. This display can be stopped by creating a blank file named `stop_display` in the home directory (if the display is in DirectDraw mode). 
 
 If the server goes offline, then the client will display the clock/no media screen. It will only update once every 30 seconds so the clock will be more off than it usually is. When the server comes back it may take up to 30 seconds to reconnect as it only attempts to connect every 30 seconds. 
-
-### Uninstaller
-
-`uninstall.sh` can be used to remove the program files, as well as the systemd services. This script can be run on both the server and client, and will uninstall either one. 
 
 ### Display
 
@@ -74,8 +74,7 @@ The client end for Simple Song Display features a configuration file called `con
 `config.py` features variables to control fonts, font sizes, padding values, heights of different elements, colors, as well as other values. The default config was made to look normal and as good as I could make it, but you can probably make it better (or worse). If you remove any variables from the config file it will cause errors and the program will not run. 
 
 ## Bugs/issues
-- Untested music players may cause issues with the data or could cause crashes. 
-- Not all data transfers happen at the exact same time, so the position/time indicator may update slightly inconsistently.
+
 - The server can only handle a single client at a time - in the future it should be adapted to handle multiple... especially for testing while still connected on the external display.
 - The program may have major issues or crash if an image in the config does not load (or is missing any variables).
 - Sometimes the display can temporarily go dark (unsure why/how this is happening, likely due to lost data/a server not responding).
