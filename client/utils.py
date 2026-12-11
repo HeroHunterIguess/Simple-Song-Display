@@ -1,7 +1,7 @@
 ### Util functions ###
 
 
-import io, song_data, subprocess, config as c
+import io, song_data, rendering, subprocess, pygame, time, config as c
 
 song = song_data.song("null_data", "null_data", "null_data", "null_data", "null_data", "null_data", "null_data")
 
@@ -67,3 +67,15 @@ def truncate_text(song_info):
         song_info.artist = song_info.artist[0:c.info_truncation_length] + ".."
     if len(song_info.album) > c.info_truncation_length:
         song_info.album = song_info.album[0:c.info_truncation_length] + ".."
+
+def wait_and_draw(screen, direct):
+    for i in range(c.retry_timer):
+        rendering.no_media(screen)
+        rendering.decide_mode_and_draw(screen, direct)
+        
+        # Ensure events are properly handled
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                return False
+
+        time.sleep(1)

@@ -5,7 +5,7 @@
 # Initial imports
 import os, subprocess, utils, reference, config as c
 
-# Get username 
+# Get username
 username = str(subprocess.run("whoami", shell=True, capture_output=True, text=True).stdout.strip())
 
 # Setup stuff based on display mode
@@ -56,7 +56,7 @@ def main():
     if direct:
         utils.log_output("Stopping cursor blink...")
         utils.stop_cursor_blink()
-    
+
     # Reset log file
     if c.output:
         with open(c.log_file, "w") as f:
@@ -85,11 +85,10 @@ def main():
                 utils.log_output(f"Server not found: {err}")
                 utils.log_output("Waiting 30 seconds before trying again.")
 
-                rendering.no_media(screen)
-                rendering.decide_mode_and_draw(screen, direct)
-
                 # Wait before retrying
-                time.sleep(30)
+                running = utils.wait_and_draw(screen, direct)
+                if not running: 
+                    break
 
         try:
             # Begin main loop
@@ -103,13 +102,12 @@ def main():
                 if os.path.exists(f"/home/{username}/stop_display"):
                     utils.log_output("Shutting down.")
                     running = False
-                
+
                 # Make window closeable w/ space on pc
                 for event in pygame.event.get():
-                    if event.type == pygame.KEYDOWN:
-                        if event.key == pygame.K_SPACE:
-                            utils.log_output("Shutting down.")
-                            running = False
+                    if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
+                        utils.log_output("Shutting down.")
+                        running = False
                     # Close with quit/x
                     if event.type == pygame.QUIT:
                         running = False
@@ -135,9 +133,9 @@ def main():
                     break
                 else:
                     rendering.render(screen, current_song)
-                
+
                 rendering.decide_mode_and_draw(screen, direct)
-                
+
                 if c.output_transfer_info:
                     utils.log_output(f"Recieved data:\n{data}\n")
 
@@ -146,7 +144,7 @@ def main():
                 if current_song.is_playing == "True":
                     current_song.position += now - last_tick
                 last_tick = now
-                
+
                 next_cycle += 0.5
                 time.sleep(max(0, next_cycle - time.monotonic()))
 
@@ -156,7 +154,7 @@ def main():
             utils.log_output("Client closing from keyboard interrupt.")
             client_socket.close()
             break
-        
+            
     client_socket.close()
 
 

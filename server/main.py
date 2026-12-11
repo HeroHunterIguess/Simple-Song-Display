@@ -55,13 +55,13 @@ def main():
         # Stop server
         except KeyboardInterrupt as err:
             print("\nStopping server... ")
-            try: stop_server(client_socket, server_socket)
+            try: utils.stop_server(client_socket, server_socket)
             except UnboundLocalError as err:
                 print("`client_socket` not bound. Was stopping anyways.")
             break
         except Exception as err:
             print("\nAn error has occured, stopping server:",str(err))
-            try: stop_server(client_socket, server_socket)
+            try: utils.stop_server(client_socket, server_socket)
             except UnboundLocalError as err:
                 print("`client_socket` not bound. Was stopping anyways.")
             break
