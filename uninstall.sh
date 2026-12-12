@@ -21,7 +21,7 @@ echo ""
 read -p "Press enter to uninstall"
 
 # Delete program files
-rm -rf simple_song_display
+rm -rf ~/simple_song_display
 
 # Remove services files
 sudo rm -f /etc/systemd/system/simple-song-server.service
