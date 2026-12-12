@@ -52,7 +52,7 @@ def load_blurred_background(song):
     global cached_blurred_background_surface, cached_album_cover_link
 
     # Check if its not real
-    if song.album_cover_image == "" or cached_album_cover_link == "null":
+    if song.album_cover_image == "" or cached_album_cover_link == "null_data":
         utils.log_output("Failed to load background: No image to load")
         return None
     
@@ -60,15 +60,15 @@ def load_blurred_background(song):
     if song.album_cover_image == cached_album_cover_link and cached_blurred_background_surface is not None:
         return cached_blurred_background_surface
     
-    # Load new album cover image, and format/set it up
     try: 
         # Get album cover image
         try:
             response = requests.get(song.album_cover_image, timeout=2) # change this to not run every frame so caching works good
         except requests.exceptions.RequestException as err:
             utils.log_output("Failed to get background image: " + str(err))
-            return
+            return None
 
+        # Process the image
         background_image = Image.open(io.BytesIO(response.content))
         background_image = background_image.filter(ImageFilter.GaussianBlur(radius=c.gaussian_blur_radius))
         background_image = background_image.convert("RGB")
@@ -103,7 +103,8 @@ def render(screen, song):
     album_image_surface = load_image(song)
 
     # Background
-    screen.blit(background, (0, 0))
+    if background != None:
+        screen.blit(background, (0, 0))
 
     # Album cover
     try:
