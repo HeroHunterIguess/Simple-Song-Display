@@ -48,7 +48,7 @@ def load_image(song):
 # Load and cache the blurred background
 cached_blurred_background_surface = None
 
-def load_blurred_background(song, response):
+def load_blurred_background(song):
     global cached_blurred_background_surface, cached_album_cover_link
 
     # Check if its not real
@@ -62,12 +62,22 @@ def load_blurred_background(song, response):
     
     # Load new album cover image, and format/set it up
     try: 
+        # Get album cover image
+        try:
+            response = requests.get(song.album_cover_image, timeout=2) # change this to not run every frame so caching works good
+        except requests.exceptions.RequestException as err:
+            utils.log_output("Failed to get background image: " + str(err))
+            return
+
         background_image = Image.open(io.BytesIO(response.content))
         background_image = background_image.filter(ImageFilter.GaussianBlur(radius=c.gaussian_blur_radius))
         background_image = background_image.convert("RGB")
         background_image = ImageEnhance.Brightness(background_image).enhance(c.background_brightness)
         background = pygame.image.fromstring(background_image.tobytes(), background_image.size, background_image.mode)
         background = pygame.transform.smoothscale(background, c.background_image_size)
+        
+        # Cache it and return it
+        cached_blurred_background_surface = background
         return background
     except requests.exceptions.RequestException as err:
         return cached_blurred_background_surface
@@ -86,15 +96,8 @@ def render(screen, song):
     song_position_formatted = utils.format_time(song.position) 
     song_length_formatted = utils.format_time(song.length)
 
-    # Get album cover image
-    try:
-        response = requests.get(song.album_cover_image, timeout=2)
-    except requests.exceptions.RequestException as err:
-        utils.log_output("Failed to get background image: " + str(err))
-        return
-
     # Setup, darken, blur, and resize background
-    background = load_blurred_background(song, response)
+    background = load_blurred_background(song)
 
     # Load standard album cover
     album_image_surface = load_image(song)
