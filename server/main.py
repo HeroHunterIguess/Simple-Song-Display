@@ -27,7 +27,7 @@ def main():
         try:
             # Accept client connecting
             client_socket, address = server_socket.accept()
-            client_socket.settimeout(0.4)
+            client_socket.settimeout(0.25)
             print("Connected to by address:", str(address))
 
             last_song_data = [""] * 6
