@@ -24,8 +24,8 @@ def load_image(song):
     global cached_album_cover_surface, cached_album_cover_link
 
     # Check if its not real
-    if song.album_cover_image == "" or song.title == "null_data":
-        utils.log_output("Failed to load album cover: No image to load.")
+    if song.title == "null_data":
+        utils.log_output("Failed to load album cover: No song.")
         return None
 
     # Try to load same as before 
@@ -52,7 +52,7 @@ def load_blurred_background(song):
     global cached_blurred_background_surface, cached_album_cover_link
 
     # Check if its not real
-    if song.album_cover_image == "" or cached_album_cover_link == "null_data":
+    if cached_album_cover_link == "null_data":
         utils.log_output("Failed to load background: No image to load")
         return None
     
@@ -86,7 +86,7 @@ def load_blurred_background(song):
 # Render mode
 def render(screen, song):
 
-    # Truncate all text
+    # Truncate text
     utils.truncate_text(song)
 
     # Save in seconds then format times
@@ -96,13 +96,13 @@ def render(screen, song):
     song_position_formatted = utils.format_time(song.position) 
     song_length_formatted = utils.format_time(song.length)
 
-    # Setup, darken, blur, and resize background
+    # Process album cover into background image
     background = load_blurred_background(song)
 
     # Load standard album cover
     album_image_surface = load_image(song)
 
-    # Background
+    # Draw processed background
     if background != None:
         screen.blit(background, (0, 0))
 
