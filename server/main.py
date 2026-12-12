@@ -1,5 +1,5 @@
 ### Simple Song Server ###
-### This gets currently playing song info and sends it to a client ###
+# This gets currently playing song info and sends it to a client
 
 
 import subprocess, time, socket, utils, reference
