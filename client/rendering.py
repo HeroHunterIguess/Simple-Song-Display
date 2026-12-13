@@ -217,17 +217,16 @@ def no_media(screen):
     # Load background if there is one
     if c.no_media_background_image_link != "" and c.no_media_background_image:
         if cached_no_media_background is None:
+            # Load/process image & cache
             try:
                 response = requests.get(c.no_media_background_image_link, timeout=2)
-                background_image = pygame.image.load(io.BytesIO(response.content))
-                background_image = pygame.transform.smoothscale(background_image, c.display_size)
-
-                cached_no_media_background = background_image
             except requests.exceptions.RequestException as err:
-                utils.log_output("Failed to get no media background: " + str(err))
-                screen.fill(c.background_color) 
-                return
+                utils.log_output("Failed to get background image: " + str(err))
+                return None
+            background_image = pygame.image.load(io.BytesIO(response.content))
+            background_image = pygame.transform.smoothscale(background_image, c.display_size)
 
+            cached_no_media_background = background_image
             # Draw background image
             screen.blit(background_image, (0, 0))
         else:
