@@ -14,10 +14,14 @@ tertiary_font = pygame.font.SysFont(c.secondary_font, c.tertiary_font_size, c.se
 no_media_font = pygame.font.SysFont(c.main_font, c.main_font_size * 2, c.main_font_bold)
 clock_font = pygame.font.SysFont(c.main_font, c.clock_font_size, c.main_font_bold)
 
-# Initialize album cover cache
-cached_album_cover_surface = None
+# Initialize cache variables
 cached_album_cover_link = None
+cached_album_cover_surface = None
 
+cached_no_media_background = None
+cached_processed_surface = None
+
+cached_pause_image = None
 
 # Loads image with given url
 def load_image(song): 
@@ -50,10 +54,8 @@ def load_image(song):
         return cached_album_cover_surface
 
 # Load and cache the blurred background
-cached_blurred_background_surface = None
-
 def load_blurred_background(song):
-    global cached_blurred_background_surface, cached_album_cover_link
+    global cached_processed_surface, cached_album_cover_link
 
     # Check if its not real
     if cached_album_cover_link == "null_data":
@@ -61,8 +63,8 @@ def load_blurred_background(song):
         return None
     
     # Load same as before if its cached 
-    if song.album_cover_image == cached_album_cover_link and cached_blurred_background_surface is not None:
-        return cached_blurred_background_surface
+    if song.album_cover_image == cached_album_cover_link and cached_processed_surface is not None:
+        return cached_processed_surface
     
     try: 
         # Get album cover image
@@ -81,10 +83,10 @@ def load_blurred_background(song):
         background = pygame.transform.smoothscale(background, c.background_image_size)
         
         # Cache it and return it
-        cached_blurred_background_surface = background
+        cached_processed_surface = background
         return background
     except requests.exceptions.RequestException as err:
-        return cached_blurred_background_surface
+        return cached_processed_surface
 
 
 # Render mode
@@ -187,28 +189,25 @@ def render(screen, song):
 
     # Render paused menu
     if song.is_playing == "False":
+        # Darkening overlay
         overlay_surface = pygame.Surface(c.display_size)
         overlay_surface.set_alpha(c.paused_darkening)
         overlay_surface.fill((0,0,0))
         screen.blit(overlay_surface, (0,0))
 
-        # Try to get and display pause icon
-        try:
+        # Get icon if not cached
+        if cached_pause_image == None:
             response = requests.get(c.pause_icon, timeout=2)
-
             pause_surface = pygame.image.load(io.BytesIO(response.content))
             pause_surface = pygame.transform.smoothscale(pause_surface, c.album_cover_size)
+            cached_pause_image = pause_surface 
 
-            screen.blit(pause_surface, (
-                c.display_size[0] / 2 - c.album_cover_size[0] / 2, 
-                c.album_cover_height
-            ))
+        # Draw it
+        screen.blit(cached_pause_image, (
+            c.display_size[0] / 2 - c.album_cover_size[0] / 2, 
+            c.album_cover_height
+        ))
 
-        except (requests.exceptions.RequestException, pygame.error) as err:
-            utils.log_output("Failed to get or load pause icon: " + str(err))
-
-
-cached_no_media_background = None
 
 # No media screen if no media is playing
 def no_media(screen):
