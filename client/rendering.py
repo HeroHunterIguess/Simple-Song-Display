@@ -7,12 +7,12 @@ from PIL import Image, ImageFilter, ImageEnhance
 pygame.font.init()
 
 # Setup fonts
-main_font = pygame.font.SysFont(c.main_font, c.main_font_size, bold=c.main_font_bold)
-secondary_font = pygame.font.SysFont(c.secondary_font, c.secondary_font_size, bold=c.secondary_font_bold)
-tertiary_font = pygame.font.SysFont(c.secondary_font, c.tertiary_font_size, bold=c.secondary_font_bold, italic=c.tertiary_italic)
+main_font = pygame.font.SysFont(c.main_font, c.main_font_size, c.main_font_bold)
+secondary_font = pygame.font.SysFont(c.secondary_font, c.secondary_font_size, c.secondary_font_bold)
+tertiary_font = pygame.font.SysFont(c.secondary_font, c.tertiary_font_size, c.secondary_font_bold, c.tertiary_italic)
 
-no_media_font = pygame.font.SysFont(c.main_font, c.main_font_size * 2, bold=c.main_font_bold)
-clock_font = pygame.font.SysFont(c.main_font, c.clock_font_size, bold=c.main_font_bold)
+no_media_font = pygame.font.SysFont(c.main_font, c.main_font_size * 2, c.main_font_bold)
+clock_font = pygame.font.SysFont(c.main_font, c.clock_font_size, c.main_font_bold)
 
 # Initialize album cover cache
 cached_album_cover_surface = None
