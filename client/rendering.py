@@ -29,12 +29,16 @@ def load_image(song):
         return None
 
     # Try to load same as before 
-    if song.album_cover_image == cached_album_cover_link:
+    if song.album_cover_image == cached_album_cover_link and cached_album_cover_surface is not None:
         return cached_album_cover_surface
     
     # Try to load new image
     try:
-        response = requests.get(song.album_cover_image, timeout=2)
+        try:
+            response = requests.get(song.album_cover_image, timeout=2)
+        except requests.exceptions.RequestException as err:
+            utils.log_output("Failed to get background image: " + str(err))
+            return None
         surface = pygame.image.load(io.BytesIO(response.content))
         surface = pygame.transform.smoothscale(surface, c.album_cover_size)
         cached_album_cover_link = song.album_cover_image
@@ -63,7 +67,7 @@ def load_blurred_background(song):
     try: 
         # Get album cover image
         try:
-            response = requests.get(song.album_cover_image, timeout=2) # change this to not run every frame so caching works good
+            response = requests.get(song.album_cover_image, timeout=2)
         except requests.exceptions.RequestException as err:
             utils.log_output("Failed to get background image: " + str(err))
             return None
