@@ -12,7 +12,7 @@ Always use snake_case in variable & function names.
 - `impr`: An improvement to an existing feature or existing code.
 - `fix`: A fix to a bug or something that was wrong
 - `docs`: Documentation/readme changes
-- `style`: Changes that do not affect the code, just comment/spacing updates
+- `style`: Changes that do not affect the code, just comment/spacing/format updates
 - `chore`: Changes that dont apply to any other category above
 
 Examples:
