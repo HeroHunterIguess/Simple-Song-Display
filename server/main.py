@@ -2,24 +2,24 @@
 # This gets currently playing song info and sends it to a client
 
 
-import subprocess, time, socket, utils, reference
+import subprocess, time, socket, utils, reference, config as c
 
 def main():
     # Setup server vars
     server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     host = "0.0.0.0"
-    port = 7463
+    port = c.port
 
     # Try to start server
     try:
         server_socket.bind((host, port))
     except OSError as err:
-        print("Port likely in use:", err)
+        utils.log_output(f"Port likely in use: {err}")
         return
     
     server_socket.listen(5)
 
-    print("Server started on port:", str(port))
+    utils.log_output(f"Server started on port: {port}")
 
 
     # Info loop
@@ -27,8 +27,8 @@ def main():
         try:
             # Accept client connecting
             client_socket, address = server_socket.accept()
-            client_socket.settimeout(0.25)
-            print("Connected to by address:", str(address))
+            client_socket.settimeout(c.update_cycle)
+            utils.log_output(f"Connected to by address: {address}")
 
             last_song_data = [""] * 6
 
@@ -46,33 +46,33 @@ def main():
                         client_socket.send(info.encode("utf-8"))
                     # End loop if client disconnects
                     except Exception as err:
-                        print("Data failed to send:", str(err))
+                        utils.log_output(f"Data failed to send: {err}")
                         break
                 
                 # Detect client disconnection
                 try:
                     if client_socket.recv(1024) == b"":
-                        print("Client disconnected")
-                        break  
+                        utils.log_output("Client disconnected")
+                        break
                 except socket.timeout:
-                    pass # Continue as normal
+                    pass # If it times out then client is still connected: continue as normal
                 except OSError:
-                    print("Client disconnected")
+                    utils.log_output("Client disconnected")
                     break # Any socket related error killing the client
 
 
         # Stop server
         except KeyboardInterrupt as err:
-            print("\nStopping server... ")
+            utils.log_output("\nStopping server... ")
             try: utils.stop_server(client_socket, server_socket)
             except UnboundLocalError as err:
-                print("`client_socket` not bound. Was stopping anyways.")
+                utils.log_output("`client_socket` not bound. Was stopping anyways.")
             break
         except Exception as err:
-            print("\nAn error has occured, stopping server:",str(err))
+            utils.log_output(f"\nAn error has occured, stopping server: {err}")
             try: utils.stop_server(client_socket, server_socket)
             except UnboundLocalError as err:
-                print("`client_socket` not bound. Was stopping anyways.")
+                utils.log_output("`client_socket` not bound. Was stopping anyways.")
             break
 
 main()

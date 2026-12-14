@@ -1,7 +1,7 @@
 ### Get info of currently playing media ###
 
 
-import subprocess, reference
+import subprocess, reference, config as c
 
 last_good_data = None
 
@@ -78,3 +78,10 @@ def stop_server(client_socket, server_socket):
         server_socket.close()
     except BrokenPipeError as err:
         print("Client already offline")
+
+# Add message to log file
+def log_output(message):
+    if c.output:
+        with open(c.log_file, "a") as f:
+            f.write(message+"\n")
+            print(message)

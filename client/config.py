@@ -103,3 +103,4 @@ paused_darkening = 140
 # These are not reccomended to be changed
 retry_timer = 30 # Seconds between server connection attempts
 cycle_time = 0.5 # Time between each refresh (seconds)
+port = 7463 # Must match the server
