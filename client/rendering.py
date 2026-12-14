@@ -91,6 +91,7 @@ def load_blurred_background(song):
 
 # Render mode
 def render(screen, song):
+    global cached_pause_image
 
     # Truncate text
     utils.truncate_text(song)
