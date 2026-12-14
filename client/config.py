@@ -98,6 +98,8 @@ info_truncation_length = 54 # Length of info before its cut off
 pause_icon = "https://raylees-void.neocities.org/image_storage/paused.png"
 paused_darkening = 140
 
-retry_timer = 30 # Seconds between server connection attempts
-
 # log_file = "/home/herohunter/Everything/simple_song_display_log.txt"
+
+# These are not reccomended to be changed
+retry_timer = 30 # Seconds between server connection attempts
+cycle_time = 0.5 # Time between each refresh (seconds)

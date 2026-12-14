@@ -145,7 +145,7 @@ def main():
                     current_song.position += now - last_tick
                 last_tick = now
 
-                next_cycle += 0.5
+                next_cycle += c.cycle_time
                 time.sleep(max(0, next_cycle - time.monotonic()))
 
             client_socket.close()
