@@ -66,12 +66,14 @@ If no song is currently playing, a clock (or no media screen) is rendered instea
 
 ### Logging
 
-The Simple Song Display client features a simple logging system (although it is disabled by default because you need to set the default `log_file` path). All major client events or errors that occur will be printed to console, and logged to the `log_file` specified in `config.py`. Logging can be enabled in `config.py`. The server only has basic logging which is printed and not written to a file. 
+The Simple Song Display client & server both feature a simple logging system (although it is disabled by default because you need to set the default `log_file` path). All major client events or errors that occur will be printed to console, and logged to the `log_file` specified in `config.py`. Logging can be enabled in `config.py`. 
 
 ### Config file
-The client end for Simple Song Display features a configuration file called `config.py`. This file is part of the program and cannot be stored in another directory. 
+Simple Song Display features a configuration file called `config.py`. This file is part of the program and cannot be stored in another directory. 
 
-`config.py` features variables to control fonts, font sizes, padding values, heights of different elements, colors, as well as other values. The default config was made to look normal and as good as I could make it, but you can probably make it better (or worse). If you remove any variables from the config file it will cause errors and the program will not run. 
+The client `config.py` features variables to control fonts, font sizes, padding values, heights of different elements, colors, as well as other values. The default config was made to look normal and as good as I could make it, but you can probably make it better (or worse). If you remove any variables from the config file it will cause errors and the program will not run.
+
+The server `config.py` only hosts basic info, and you probably shouldnt/wont need to change any of it.
 
 ## Bugs/issues
 
