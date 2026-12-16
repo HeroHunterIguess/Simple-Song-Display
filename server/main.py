@@ -2,13 +2,14 @@
 # This gets currently playing song info and sends it to a client
 
 
-import subprocess, time, socket, utils, reference, config as c
+import subprocess, time, socket, utils, reference, config
+
 
 def main():
     # Setup server vars
     server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     host = "0.0.0.0"
-    port = c.port
+    port = config.c["port"]
 
     # Try to start server
     try:
@@ -27,7 +28,7 @@ def main():
         try:
             # Accept client connecting
             client_socket, address = server_socket.accept()
-            client_socket.settimeout(c.update_cycle)
+            client_socket.settimeout(config.c["update_cycle"])
             utils.log_output(f"Connected to by address: {address}")
 
             last_song_data = [""] * 6
