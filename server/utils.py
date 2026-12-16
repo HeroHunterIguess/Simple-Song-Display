@@ -82,6 +82,13 @@ def stop_server(client_socket, server_socket):
 # Add message to log file
 def log_output(message):
     if config.c["output"]:
-        with open(config.c["log_file"], "a") as f:
+        try:
+            location = config.c["log_file"]
+        # No log file is specified
+        except KeyError: 
+            location = Path.home() / "simple_song_display" / "simple_song_server_log.txt"
+        
+        # Write to file
+        with open(location, "a") as f:
             f.write(message+"\n")
             print(message)
