@@ -1,7 +1,7 @@
 ### Get info of currently playing media ###
 
 
-import subprocess, reference, config as c
+import subprocess, reference, config
 
 last_good_data = None
 
@@ -81,7 +81,7 @@ def stop_server(client_socket, server_socket):
 
 # Add message to log file
 def log_output(message):
-    if c.output:
-        with open(c.log_file, "a") as f:
+    if config.c["output"]:
+        with open(config.c["log_file"], "a") as f:
             f.write(message+"\n")
             print(message)
