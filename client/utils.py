@@ -68,16 +68,16 @@ def log_output(message):
 
 # Truncate song information
 def truncate_text(song_info):
-    if len(song_info.title) > c.title_truncation_length:
-        song_info.title = song_info.title[0:c.title_truncation_length] + ".."
+    if len(song_info.title) > config.c["title_truncation_length"]:
+        song_info.title = song_info.title[0:config.c["title_truncation_length"]] + ".."
     
-    if len(song_info.artist) > c.info_truncation_length:
-        song_info.artist = song_info.artist[0:c.info_truncation_length] + ".."
-    if len(song_info.album) > c.info_truncation_length:
-        song_info.album = song_info.album[0:c.info_truncation_length] + ".."
+    if len(song_info.artist) > config.c["info_truncation_length"]:
+        song_info.artist = song_info.artist[0:config.c["info_truncation_length"]] + ".."
+    if len(song_info.album) > config.c["info_truncation_length"]:
+        song_info.album = song_info.album[0:config.c["info_truncation_length"]] + ".."
 
 def wait_and_draw(screen, direct):
-    for i in range(c.retry_timer):
+    for i in range(config.c["retry_timer"]):
         rendering.no_media(screen)
         rendering.decide_mode_and_draw(screen, direct)
         
