@@ -41,6 +41,7 @@ output = false # General output/logging messages
 # This must be set as an absolute filepath for output to work 
 log_file = ""
 
+
 #############################
 ### Misc                  ###
 #############################
