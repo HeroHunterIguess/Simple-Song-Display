@@ -7,9 +7,12 @@
 ### Debug/logging         ###
 #############################
 
-output = False # General output/logging messages
-# This must be set as an absolute filepath for output to work 
-log_file = ""
+# Since no log_file is specified in here it puts the log in ~/simple_song_display
+# You can specify a log_file to change this
+
+output = false # General output/logging messages
+
+# log_file = ""
 
 #############################
 ### Misc                  ###

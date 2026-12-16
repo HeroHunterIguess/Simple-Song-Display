@@ -1,7 +1,8 @@
 ### Util functions ###
 
 
-import io, song_data, rendering, subprocess, pygame, time, config as c
+import io, song_data, rendering, subprocess, pygame, time, config
+from pathlib import Path
 
 song = song_data.song("null_data", "null_data", "null_data", "null_data", "null_data", "null_data", "null_data")
 
@@ -53,8 +54,15 @@ def stop_cursor_blink():
 
 # Add message to log file
 def log_output(message):
-    if c.output:
-        with open(c.log_file, "a") as f:
+    if config.c["output"]:
+        try:
+            location = config.c["log_file"]
+        # No log file is specified
+        except KeyError: 
+            location = Path.home() / "simple_song_display" / "simple_song_display_log.txt"
+        
+        # Write to file
+        with open(location, "a") as f:
             f.write(message+"\n")
             print(message)
 

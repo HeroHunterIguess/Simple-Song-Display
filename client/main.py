@@ -4,6 +4,7 @@
 
 # Initial imports
 import os, subprocess, utils, reference, config as c
+from pathlib import Path
 
 # Get username
 username = str(subprocess.run("whoami", shell=True, capture_output=True, text=True).stdout.strip())
@@ -58,8 +59,15 @@ def main():
         utils.stop_cursor_blink()
 
     # Reset log file
-    if c.output:
-        with open(c.log_file, "w") as f:
+    if config.c["output"]:
+        try:
+            location = config.c["log_file"]
+        # No log file is specified
+        except KeyError: 
+            location = Path.home() / "simple_song_display" / "simple_song_display_log.txt"
+        
+        # Write to file
+        with open(location, "w") as f:
             f.write(str(datetime.datetime.now())+"\n\n")
             f.write("Initalizing/resetting log file.\n")
 

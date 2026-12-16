@@ -71,10 +71,13 @@ spacing_four = 290
 ### Debug                 ###
 #############################
 
-# Both require a log_file to be specified in misc section
+# Since no log_file is specified in here it puts the log in ~/simple_song_display
+# You can specify a log_file to change this
 
 output = False # General output/logging messages
 output_transfer_info = False # Output the data recieved in each transfer
+
+# log_file = ""
 
 
 #############################
@@ -97,8 +100,6 @@ info_truncation_length = 54 # Length of info before its cut off
 
 pause_icon = "https://raylees-void.neocities.org/image_storage/paused.png"
 paused_darkening = 140
-
-# log_file = "/home/herohunter/Everything/simple_song_display_log.txt"
 
 # These are not reccomended to be changed
 retry_timer = 30 # Seconds between server connection attempts
