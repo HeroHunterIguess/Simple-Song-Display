@@ -4,14 +4,13 @@
 
 # Initial imports
 import os, subprocess, utils, reference, config as c
-from pathlib import Path
 
 # Get username
 username = str(subprocess.run("whoami", shell=True, capture_output=True, text=True).stdout.strip())
 
 # Setup stuff based on display mode
 direct = False
-if c.display_mode == "DirectDraw":
+if config.c["display_mode"] == "DirectDraw":
     utils.log_output("Running on direct draw mode.")
     direct = True
 
@@ -24,9 +23,9 @@ pygame.font.init()
 # Initialize screen
 if direct:
     utils.log_output("Initialized direct screen surface.")
-    screen = pygame.Surface(c.display_size)
+    screen = pygame.Surface(config.c["display_size"])
 else:
-    screen = pygame.display.set_mode(c.display_size)
+    screen = pygame.display.set_mode(config.c["display_size"])
 
 # Set window title
 pygame.display.set_caption("Simple Song Display")
@@ -51,7 +50,7 @@ if os.path.exists(f"/home/{username}/stop_display"):
 def main():
     # Establish server connection
     host = socket.gethostbyname(reference.server_hostname)
-    port = c.port
+    port = config.c["port"]
 
     # Attempt to stop blinking console cursor
     if direct:
@@ -59,15 +58,8 @@ def main():
         utils.stop_cursor_blink()
 
     # Reset log file
-    if config.c["output"]:
-        try:
-            location = config.c["log_file"]
-        # No log file is specified
-        except KeyError: 
-            location = Path.home() / "simple_song_display" / "simple_song_display_log.txt"
-        
-        # Write to file
-        with open(location, "w") as f:
+    if c.output:
+        with open(c.log_file, "w") as f:
             f.write(str(datetime.datetime.now())+"\n\n")
             f.write("Initalizing/resetting log file.\n")
 
@@ -132,7 +124,7 @@ def main():
                 utils.parse_info(data, current_song)
 
                 # Draw on screen
-                screen.fill(c.background_color)
+                screen.fill(config.c["background_color"])
 
                 if current_song.title == "null_data":
                     rendering.no_media(screen)
@@ -144,7 +136,7 @@ def main():
 
                 rendering.decide_mode_and_draw(screen, direct)
 
-                if c.output_transfer_info:
+                if config.c["output_transfer_info"]:
                     utils.log_output(f"Recieved data:\n{data}\n")
 
                 # Finish cycle
@@ -153,7 +145,7 @@ def main():
                     current_song.position += now - last_tick
                 last_tick = now
 
-                next_cycle += c.cycle_time
+                next_cycle += config.c["cycle_time"]
                 time.sleep(max(0, next_cycle - time.monotonic()))
 
             client_socket.close()

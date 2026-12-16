@@ -2,6 +2,7 @@
 
 
 import io, song_data, rendering, subprocess, pygame, time, config
+import io, song_data, rendering, subprocess, pygame, time, config
 from pathlib import Path
 
 song = song_data.song("null_data", "null_data", "null_data", "null_data", "null_data", "null_data", "null_data")
@@ -54,30 +55,23 @@ def stop_cursor_blink():
 
 # Add message to log file
 def log_output(message):
-    if config.c["output"]:
-        try:
-            location = config.c["log_file"]
-        # No log file is specified
-        except KeyError: 
-            location = Path.home() / "simple_song_display" / "simple_song_display_log.txt"
-        
-        # Write to file
-        with open(location, "a") as f:
+    if c.output:
+        with open(c.log_file, "a") as f:
             f.write(message+"\n")
             print(message)
 
 # Truncate song information
 def truncate_text(song_info):
-    if len(song_info.title) > c.title_truncation_length:
-        song_info.title = song_info.title[0:c.title_truncation_length] + ".."
+    if len(song_info.title) > config.c["title_truncation_length"]:
+        song_info.title = song_info.title[0:config.c["title_truncation_length"]] + ".."
     
-    if len(song_info.artist) > c.info_truncation_length:
-        song_info.artist = song_info.artist[0:c.info_truncation_length] + ".."
-    if len(song_info.album) > c.info_truncation_length:
-        song_info.album = song_info.album[0:c.info_truncation_length] + ".."
+    if len(song_info.artist) > config.c["info_truncation_length"]:
+        song_info.artist = song_info.artist[0:config.c["info_truncation_length"]] + ".."
+    if len(song_info.album) > config.c["info_truncation_length"]:
+        song_info.album = song_info.album[0:config.c["info_truncation_length"]] + ".."
 
 def wait_and_draw(screen, direct):
-    for i in range(c.retry_timer):
+    for i in range(config.c["retry_timer"]):
         rendering.no_media(screen)
         rendering.decide_mode_and_draw(screen, direct)
         
