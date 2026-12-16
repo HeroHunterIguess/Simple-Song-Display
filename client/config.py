@@ -1,15 +1,19 @@
 ### Load config.toml ###
 
-import tomllib
+import tomllib, os
 from pathlib import Path
 
 
 def load_config():
-    config_path = Path.home() / ".config" / "simple_song_display" / "client.toml"
+    config_path = Path.home() / ".config" / "simple_song_display"
+    config_file = Path.home() / ".config" / "simple_song_display" / "client.toml"
+
+    if not os.path.exists(config_path):
+        os.makedirs(config_path)
 
     # Try to create config if it doesnt exist
     try:
-        with open(config_path, "x") as conf:
+        with open(config_file, "x") as conf:
             conf.write(default_config)
     except FileExistsError:
         pass
@@ -18,7 +22,7 @@ def load_config():
     config = tomllib.loads(default_config)
 
     # Load config
-    with open(config_path, "rb") as conf:
+    with open(config_file, "rb") as conf:
         user_config = tomllib.load(conf)
 
     # Update config variables
@@ -28,8 +32,7 @@ def load_config():
     return config
 
 
-default_config = """
-### Simple Song Display configuration ###
+default_config = """### Simple Song Display configuration ###
 # Default config
 
 
