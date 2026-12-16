@@ -31,7 +31,6 @@ def load_config():
 default_config = """
 ### Simple Song Server configuration ###
 # Default config
-# Do not remove any values
 
 
 #############################
@@ -51,6 +50,5 @@ log_file = ""
 update_cycle = 0.25 # Seconds between updates
 port = 7463 # Must match the client
 """
-
 
 c = load_config()
