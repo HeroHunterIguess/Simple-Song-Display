@@ -1,3 +1,34 @@
+### Load config.toml ###
+
+import tomllib
+from pathlib import Path
+
+
+def load_config():
+    config_path = Path.home() / ".config" / "simple_song_display" / "server.toml"
+
+    # Try to create config if it doesnt exist
+    try:
+        with open(config_path, "x") as conf:
+            conf.write(default_config)
+    except FileExistsError:
+        pass
+
+    # Get default dict
+    config = tomllib.loads(default_config)
+
+    # Load config
+    with open(config_path, "rb") as conf:
+        user_config = tomllib.load(conf)
+
+    # Update config variables
+    for key in user_config:
+        config[key] = user_config[key]
+    
+    return config
+
+
+default_config = """
 ### Simple Song Server configuration ###
 # Default config
 # Do not remove any values
@@ -7,7 +38,7 @@
 ### Debug/logging         ###
 #############################
 
-output = False # General output/logging messages
+output = false # General output/logging messages
 # This must be set as an absolute filepath for output to work 
 log_file = ""
 
@@ -15,7 +46,11 @@ log_file = ""
 ### Misc                  ###
 #############################
 
-### Changing these arent really reccomended, its just here in case you really want/need to. ## 
+### Changing these arent really reccomended, its just here in case you really want/need to. ###
 
 update_cycle = 0.25 # Seconds between updates
 port = 7463 # Must match the client
+"""
+
+
+c = load_config()
