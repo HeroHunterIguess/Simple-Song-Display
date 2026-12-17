@@ -81,7 +81,6 @@ The server config doesnt have many options, as its not doing a whole lot; you pr
 ## Bugs/issues
 
 - The server can only handle a single client at a time - in the future it should be adapted to handle multiple... especially for testing while still connected on the external display.
-- The program may have major issues or crash if an image in the config does not load.
 - Installers require pacman to install dependencies.
 
 **If you use this program, and find more bugs that are not listed, please create a GitHub issue and I will do by best to fix it (as long as it is a universal issue and not a result of your setup).**
