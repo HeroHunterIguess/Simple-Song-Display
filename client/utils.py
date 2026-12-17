@@ -57,6 +57,11 @@ def log_output(message):
     if config.c["output"]:
         try:
             location = config.c["log_file"]
+
+            # Prevent empty paths
+            if location == "":
+                location = Path.home() / "simple_song_display" / "simple_song_display_log.txt"
+
         # No log file is specified
         except KeyError: 
             location = Path.home() / "simple_song_display" / "simple_song_display_log.txt"
