@@ -96,13 +96,6 @@ def render(screen, song):
     # Truncate text
     utils.truncate_text(song)
 
-    # Save in seconds then format times
-    song_position_seconds = float(song.position)
-    song_length_seconds = float(song.length)
-
-    song_position_formatted = utils.format_time(song.position) 
-    song_length_formatted = utils.format_time(song.length)
-
     # Process album cover into background image
     background = load_blurred_background(song)
 
@@ -112,6 +105,23 @@ def render(screen, song):
     # Draw processed background
     if background != None:
         screen.blit(background, (0, 0))
+
+    # Save in seconds then format times
+    try:
+        song_position_seconds = float(song.position)
+        song_length_seconds = float(song.length)
+    # If it failed to convert, then it must be nothing: a bug that results from an occupied server
+    except ValueError:
+        # Display error
+        error_surface = main_font.render("Server occupied.", True, config.c["main_text_color"])
+        screen.blit(error_surface, (
+            config.c["display_size"][0] / 2 - (main_font.size("Server occupied.")[0] / 2), 
+            config.c["spacing_one"]
+        ))
+        return
+
+    song_position_formatted = utils.format_time(song.position) 
+    song_length_formatted = utils.format_time(song.length)
 
     # Album cover
     try:
