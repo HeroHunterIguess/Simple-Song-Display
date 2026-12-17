@@ -46,8 +46,6 @@ display_mode = "Windowed"
 # Default is /dev/fb1
 frame_buffer = "1"
 
-mode = "Centered" # Only option is 'Centered'
-
 background_color = [ 30, 30, 30 ] # rgb
 
 display_size = [ 480, 320 ]
@@ -75,7 +73,7 @@ progress_filled = [ 205, 205, 205 ] # Filled in song progress bar color
 ### Text                  ###
 #############################
 
-# rgb
+# RGB
 main_text_color = [ 255, 255, 255 ]
 secondary_text_color = [ 180, 180, 180 ]
 tertiary_text_color = [ 155, 155, 155 ]
@@ -132,7 +130,7 @@ info_truncation_length = 54 # Length of info before its cut off
 pause_icon = "https://raylees-void.neocities.org/image_storage/paused.png"
 paused_darkening = 140
 
-# log_file = "/home/herohunter/Everything/simple_song_display_log.txt"
+log_file = ""
 
 # These are not reccomended to be changed
 retry_timer = 30 # Seconds between server connection attempts
