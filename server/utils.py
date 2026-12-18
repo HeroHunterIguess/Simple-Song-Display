@@ -90,7 +90,7 @@ def log_output(message):
 
             # Prevent empty paths
             if location == "":
-                location = Path.home() / "simple_song_display" / "simple_song_display_log.txt"
+                location = Path.home() / "simple_song_display" / "simple_song_server_log.txt"
         # No log file is specified
         except KeyError: 
             location = Path.home() / "simple_song_display" / "simple_song_server_log.txt"
