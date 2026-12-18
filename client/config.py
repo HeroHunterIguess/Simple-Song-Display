@@ -132,6 +132,9 @@ paused_darkening = 140
 
 log_file = ""
 
+# Try to force stop blinking console cursor when in DirectDraw mode
+stop_cursor_blink = false
+
 # These are not reccomended to be changed
 retry_timer = 30 # Seconds between server connection attempts
 cycle_time = 0.5 # Time between each refresh (seconds)

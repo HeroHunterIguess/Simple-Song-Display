@@ -54,7 +54,7 @@ def main():
     port = config.c["port"]
 
     # Attempt to stop blinking console cursor
-    if direct:
+    if direct and config.c["stop_cursor_blink"]:
         utils.log_output("Stopping cursor blink...")
         utils.stop_cursor_blink()
 

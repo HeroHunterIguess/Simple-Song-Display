@@ -119,7 +119,7 @@ def render(screen, song):
         error_surface = main_font.render("Server occupied.", True, config.c["main_text_color"])
         screen.blit(error_surface, (
             config.c["display_size"][0] / 2 - (main_font.size("Server occupied.")[0] / 2), 
-            config.c["spacing_one"]
+            config.c["display_size"][1] / 2
         ))
         return
 
