@@ -33,7 +33,9 @@ def load_config():
 
 
 default_config = """### Simple Song Display configuration ###
-# Default config
+
+# Colors are in RGB, 
+# Images are direct links, make sure the link wont expire if you change it
 
 
 #############################
@@ -46,7 +48,7 @@ display_mode = "Windowed"
 # Default is /dev/fb1
 frame_buffer = "1"
 
-background_color = [ 30, 30, 30 ] # rgb
+background_color = [ 30, 30, 30 ]
 
 display_size = [ 480, 320 ]
 
@@ -73,7 +75,6 @@ progress_filled = [ 205, 205, 205 ] # Filled in song progress bar color
 ### Text                  ###
 #############################
 
-# RGB
 main_text_color = [ 255, 255, 255 ]
 secondary_text_color = [ 180, 180, 180 ]
 tertiary_text_color = [ 155, 155, 155 ]
@@ -113,7 +114,7 @@ output_transfer_info = false # Output the data recieved in each transfer
 ### No media screen       ###
 #############################
 
-no_media_background_image = true # Disables rendering of the image below and instead uses background_color
+no_media_background_image = true # If true displays the image below, otherwise it displays background_color
 no_media_background_image_link = "https://raylees-void.neocities.org/image_storage/The_Arcadian_or_Pastoral_State.jpg"
 
 no_media_clock = true # Show clock if no media is playing
