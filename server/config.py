@@ -33,7 +33,6 @@ def load_config():
 
 
 default_config = """### Simple Song Server configuration ###
-# Default config
 
 
 #############################
