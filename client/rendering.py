@@ -96,6 +96,9 @@ def render(screen, song):
     # Truncate text
     utils.truncate_text(song)
 
+    # Draw background color
+    screen.fill(config.c["background_color"])
+
     # Process album cover into background image
     background = load_blurred_background(song)
 

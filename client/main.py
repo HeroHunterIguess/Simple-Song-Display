@@ -130,9 +130,6 @@ def main():
                 # Parse metadata about current song
                 utils.parse_info(data, current_song)
 
-                # Draw on screen
-                screen.fill(config.c["background_color"])
-
                 if current_song.title == "null_data":
                     rendering.no_media(screen)
                 elif data == "o":
