@@ -27,7 +27,6 @@ def parse_info(data, song):
         song.position = float(song.position) if song.position != "null_data" else 0
         song.is_playing = buffer.readline().strip()
 
-
 # Format time in seconds into minutes:seconds
 def format_time(seconds):
     if seconds == "":

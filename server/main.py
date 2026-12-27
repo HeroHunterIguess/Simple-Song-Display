@@ -4,7 +4,6 @@
 
 import subprocess, time, socket, utils, reference, config
 
-
 def main():
     # Setup server vars
     server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)

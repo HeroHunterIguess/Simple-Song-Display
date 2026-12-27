@@ -63,7 +63,6 @@ def main():
             if not running:
                 break
 
-    
     port = config.c["port"]
 
     # Attempt to stop blinking console cursor

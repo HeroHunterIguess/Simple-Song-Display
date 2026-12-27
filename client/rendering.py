@@ -126,6 +126,7 @@ def render(screen, song):
     song_position_formatted = utils.format_time(song.position) 
     song_length_formatted = utils.format_time(song.length)
 
+
     # Album cover
     try:
         screen.blit(album_image_surface, (
