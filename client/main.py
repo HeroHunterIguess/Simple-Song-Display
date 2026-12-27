@@ -50,7 +50,20 @@ if os.path.exists(f"/home/{username}/stop_display"):
 
 def main():
     # Establish server connection
-    host = socket.gethostbyname(reference.server_hostname)
+    try: 
+        host = socket.gethostbyname(reference.server_hostname)
+    except socket.gaierror as err:
+        utils.log_output(f"Host IP unknown: {err}")
+        utils.log_output("Looping to determine host IP")
+        
+        # Loop every x seconds to try to determine host by name
+        while True:
+            host = socket.gethostbyname(reference.server_hostname)
+            running = utils.wait_and_draw(screen, direct)
+            if not running:
+                break
+
+    
     port = config.c["port"]
 
     # Attempt to stop blinking console cursor
