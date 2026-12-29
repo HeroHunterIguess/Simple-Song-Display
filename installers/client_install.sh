@@ -42,7 +42,7 @@ echo "############################################"
 echo ""
 
 # Clone server code from GitHub
-git clone --branch v0.3.1 --single-branch https://github.com/HeroHunterIguess/Simple-Song-Display.git
+git clone --branch v0.3.2 --single-branch https://github.com/HeroHunterIguess/Simple-Song-Display.git
 
 # Move client folder
 cd "$INSTALL_DIR"
