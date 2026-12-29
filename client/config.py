@@ -56,7 +56,6 @@ album_cover_height = 8
 album_cover_size = [ 182, 182 ]
 
 gaussian_blur_radius = 21
-background_image_size = [ 480, 480 ]
 
 background_brightness = 0.4
 

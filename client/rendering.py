@@ -80,7 +80,7 @@ def load_blurred_background(song):
         background_image = background_image.convert("RGB")
         background_image = ImageEnhance.Brightness(background_image).enhance(config.c["background_brightness"])
         background = pygame.image.fromstring(background_image.tobytes(), background_image.size, background_image.mode)
-        background = pygame.transform.smoothscale(background, config.c["background_image_size"])
+        background = pygame.transform.smoothscale(background, (config.c["display_size"][0], config.c["display_size"][0]))
         
         # Cache it and return it
         cached_processed_surface = background

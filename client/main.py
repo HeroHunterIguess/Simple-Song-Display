@@ -148,7 +148,11 @@ def main():
                     utils.log_output("Server sent disconnect packet, disconnecting.")
                     break
                 else:
-                    rendering.render(screen, current_song)
+                    # Check if the song position is wrong
+                    if float(current_song.position) > float(current_song.length):
+                        rendering.no_media(screen)
+                    else:
+                        rendering.render(screen, current_song)
 
                 rendering.decide_mode_and_draw(screen, direct)
 
