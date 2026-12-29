@@ -23,7 +23,30 @@ cached_processed_surface = None
 
 cached_pause_image = None
 
-# Loads image with given url
+cached_image_response = None
+cached_image_link = None
+
+# Load and return image
+def load_art(song):
+    global cached_image_response, cached_image_link
+
+    if song.album_cover_image == cached_image_link:
+        return cached_image_response
+
+    # Load then cache image
+    try:
+        response = requests.get(song.album_cover_image, timeout=2)
+        response.raise_for_status() # Ensure its not an error
+    except requests.exceptions.RequestException as err:
+        utils.log_output("Failed to get background image: " + str(err))
+        return None
+    
+    # Cache and return
+    cached_image_response = response
+    cached_image_link = song.album_cover_image
+    return cached_image_response
+
+# Loads & formats album cover image
 def load_album_image(song): 
     global cached_album_cover_surface, cached_album_cover_link
 
@@ -38,11 +61,11 @@ def load_album_image(song):
     
     # Try to load new image
     try:
-        try:
-            response = requests.get(song.album_cover_image, timeout=2)
-        except requests.exceptions.RequestException as err:
-            utils.log_output("Failed to get background image: " + str(err))
+        response = load_art(song)
+        if response is None:
             return None
+
+        # Process/setup image
         surface = pygame.image.load(io.BytesIO(response.content))
         surface = pygame.transform.smoothscale(surface, config.c["album_cover_size"])
         cached_album_cover_link = song.album_cover_image
@@ -53,7 +76,7 @@ def load_album_image(song):
     except requests.exceptions.RequestException as err:
         return cached_album_cover_surface
 
-# Load and cache the blurred background
+# Load & cache the blurred background
 def load_blurred_background(song):
     global cached_processed_surface, cached_album_cover_link
 
@@ -68,10 +91,8 @@ def load_blurred_background(song):
     
     try: 
         # Get album cover image
-        try:
-            response = requests.get(song.album_cover_image, timeout=2)
-        except requests.exceptions.RequestException as err:
-            utils.log_output("Failed to get background image: " + str(err))
+        response = load_art(song)
+        if response is None:
             return None
 
         # Process the image
