@@ -24,7 +24,7 @@ cached_processed_surface = None
 cached_pause_image = None
 
 # Loads image with given url
-def load_image(song): 
+def load_album_image(song): 
     global cached_album_cover_surface, cached_album_cover_link
 
     # Check if its not real
@@ -103,7 +103,7 @@ def render(screen, song):
     background = load_blurred_background(song)
 
     # Load standard album cover
-    album_image_surface = load_image(song)
+    album_image_surface = load_album_image(song)
 
     # Draw processed background
     if background != None:
