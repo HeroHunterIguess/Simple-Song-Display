@@ -148,10 +148,14 @@ def main():
                     utils.log_output("Server sent disconnect packet, disconnecting.")
                     break
                 else:
-                    # Check if the song position is desynced, add 1 to account for potential delay
-                    if float(current_song.position) > float(current_song.length) + 1:
-                        rendering.no_media(screen)
-                    else:
+                    try:
+                        # Check if the song position is desynced, add 1 to account for potential delay
+                        if float(current_song.position) > float(current_song.length) + 1:
+                            rendering.no_media(screen)
+                        else:
+                            rendering.render(screen, current_song)
+                    # Position or length are invalid, will show server occupied warning
+                    except ValueError:
                         rendering.render(screen, current_song)
 
                 rendering.decide_mode_and_draw(screen, direct)
