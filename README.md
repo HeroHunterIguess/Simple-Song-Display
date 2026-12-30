@@ -1,5 +1,5 @@
 # Simple Song Display
-100% human code, no LLM code.
+100% human code.
 
 ![image](/images/showcase_image.png)
 
@@ -13,6 +13,8 @@ More in-depth information about how the server sends information can be found on
 ## Code status
 
 This code may be suboptimal in several ways, and I am aware of this, I am still not great at programming, but I'm always looking to improve!
+
+This code is all written by me, however I have used LLMs for small things like spotting bugs that I could not find myself, and to help learn enough to make certain things in this code. 
 
 Minimal testing has been done on computers other than mine. Certain music players may also not work/cause issues (I've mainly tested on Spotify & SubTUI). 
 
