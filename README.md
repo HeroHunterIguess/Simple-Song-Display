@@ -8,7 +8,7 @@ Simple Song Display is a song display for a Raspberry Pi (or any* Linux machine)
 
 The information is transferred over a TCP socket - so the devices must be on the same network.
 
-More in-depth information about how the server sends information can be found on the [wiki page](https://github.com/HeroHunterIguess/Simple-Song-Display/wiki). 
+More in-depth information about the config files and how the server sends information can be found on the [wiki page](https://github.com/HeroHunterIguess/Simple-Song-Display/wiki). 
 
 ## Code status
 
