@@ -2,7 +2,7 @@
 # This gets currently playing song info and sends it to a client
 
 
-import subprocess, time, socket, utils, reference, config
+import socket, utils, config
 
 def main():
     # Setup server vars
