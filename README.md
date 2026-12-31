@@ -56,7 +56,6 @@ The client first attempts to connect to a server with the set host name.
 If there is no server with the IP corrosponding to the hostname available when the client starts, it will being a loop checking if the server is now running every 30 seconds until it connects. 
 
 Once connected to the server the client begins the main update loop where it retrieves the song data, and uses `pygame` to create a window and display song information. This display is customizable via `~/.config/simple_song_display/client.toml`. 
-This display can be stopped by creating a blank file named `stop_display` in the home directory (only if the display is in DirectDraw mode). 
 
 If the server goes offline, then the client will display the clock/no media screen. When/if the server comes back it may take up to 30 seconds to reconnect as it only attempts to connect every 30 seconds. The only case where it may not reconnect is if the server silently disconnects from a bug or internet issue, where it doesnt send a disconnect packet. 
 

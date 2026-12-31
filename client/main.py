@@ -43,10 +43,6 @@ except FileNotFoundError:
 # Initialize current song
 current_song = song_data.song()
 
-# Remove external stop condition file
-if os.path.exists(f"/home/{username}/stop_display"):
-    os.remove(f"/home/{username}/stop_display")
-
 
 def main():
     # Establish server connection
@@ -116,13 +112,7 @@ def main():
             next_cycle = time.monotonic()
 
             while running:
-
-                # External shutdown condition
-                if os.path.exists(f"/home/{username}/stop_display"):
-                    utils.log_output("Shutting down.")
-                    running = False
-
-                # Make window closeable w/ space on pc
+                # Make window closeable w/ space
                 for event in pygame.event.get():
                     if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
                         utils.log_output("Shutting down.")
