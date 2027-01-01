@@ -11,11 +11,11 @@ def get_current_playing():
 
     try:
         # Get position and song metadata
-        position = subprocess.run(["playerctl", f"--player={reference.source_one},{reference.source_two}", "position"], capture_output=True, text=True, timeout=1).stdout.strip() 
-        metadata = subprocess.run(["playerctl", f"--player={reference.source_one},{reference.source_two}", "metadata", "--format", "{{title}}\t{{artist}}\t{{mpris:artUrl}}\t{{mpris:length}}"], capture_output=True, text=True, timeout=1).stdout.strip()
-        status = subprocess.run(["playerctl", f"--player={reference.source_one},{reference.source_two}", "status"], capture_output=True, text=True, timeout=1).stdout.strip()
+        position = subprocess.run(["playerctl", f"--player={reference.source_one},{reference.source_two}", "position"], capture_output=True, text=True, timeout=1, check=False).stdout.strip() 
+        metadata = subprocess.run(["playerctl", f"--player={reference.source_one},{reference.source_two}", "metadata", "--format", "{{title}}\t{{artist}}\t{{mpris:artUrl}}\t{{mpris:length}}"], capture_output=True, text=True, timeout=1, check=False).stdout.strip()
+        status = subprocess.run(["playerctl", f"--player={reference.source_one},{reference.source_two}", "status"], capture_output=True, text=True, timeout=1, check=False).stdout.strip()
         album = "" # Seperately define album in case there isnt one specified
-        album = subprocess.run(["playerctl", f"--player={reference.source_one},{reference.source_two}", "metadata", "--format", "{{album}}"], capture_output=True, text=True, timeout=1).stdout.strip() 
+        album = subprocess.run(["playerctl", f"--player={reference.source_one},{reference.source_two}", "metadata", "--format", "{{album}}"], capture_output=True, text=True, timeout=1, check=False).stdout.strip() 
 
         # If nothing is playing, set it all to null_data
         if metadata == "":
@@ -75,7 +75,7 @@ def format_data(song_data, last_song_data):
 # Run close functions if client is still connected
 def stop_server(client_socket, server_socket):
     try:
-        client_socket.send("o".encode("utf-8"))
+        client_socket.send(b"o")
         server_socket.close()
     except BrokenPipeError as err:
         print("Client already offline")

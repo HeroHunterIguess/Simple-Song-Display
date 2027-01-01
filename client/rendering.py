@@ -4,6 +4,7 @@
 # Imports and initalization
 import pygame, utils, requests, io, datetime, time, config
 from PIL import Image, ImageFilter, ImageEnhance
+
 pygame.font.init()
 
 # Setup fonts
@@ -106,7 +107,7 @@ def load_blurred_background(song):
         # Cache it and return it
         cached_processed_surface = background
         return background
-    except requests.exceptions.RequestException as err:
+    except requests.exceptions.RequestException:
         return cached_processed_surface
 
 
@@ -257,7 +258,7 @@ def no_media(screen):
                 response = requests.get(config.c["no_media_background_image_link"], timeout=2)
             except requests.exceptions.RequestException as err:
                 utils.log_output("Failed to get background image: " + str(err))
-                return None
+                return
             background_image = pygame.image.load(io.BytesIO(response.content))
             background_image = pygame.transform.smoothscale(background_image, config.c["display_size"])
 
