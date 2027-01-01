@@ -52,6 +52,15 @@ log_file = ""
 
 update_cycle = 0.25 # Seconds between updates
 port = 7463 # Must match the client
+
+#############################
+### Artwork proxy         ###
+#############################
+
+### Disabled by default. Enable if your music player sends file:// URLs or the client doesn't have internet access
+
+proxy_enabled = false
+proxy_port = 7464
 """
 
 c = load_config()
