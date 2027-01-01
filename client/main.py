@@ -3,7 +3,7 @@
 
 
 # Initial imports
-import os, subprocess, utils, reference, config
+import subprocess, utils, reference, config
 from pathlib import Path
 
 # Get username
@@ -16,7 +16,7 @@ if config.c["display_mode"] == "DirectDraw":
     direct = True
 
 # Setup and initialization
-import pygame, time, socket, requests, io, rendering, song_data, datetime
+import pygame, time, socket, rendering, song_data, datetime
 
 pygame.display.init()
 pygame.font.init()
@@ -126,7 +126,7 @@ def main():
 
                 try: # Recieve data
                     data = client_socket.recv(1024).decode("utf-8")
-                except socket.timeout:
+                except socket.TimeoutError:
                     data = "x"
 
                 # Parse metadata about current song

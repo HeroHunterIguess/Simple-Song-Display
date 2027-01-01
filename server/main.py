@@ -2,7 +2,7 @@
 # This gets currently playing song info and sends it to a client
 
 
-import subprocess, time, socket, utils, reference, config
+import  socket, utils, config
 
 def main():
     # Setup server vars
@@ -54,7 +54,7 @@ def main():
                     if client_socket.recv(1024) == b"":
                         utils.log_output("Client disconnected")
                         break
-                except socket.timeout:
+                except socket.TimeoutError:
                     pass # If it times out then client is still connected: continue as normal
                 except OSError:
                     utils.log_output("Client disconnected")
@@ -62,10 +62,10 @@ def main():
 
 
         # Stop server
-        except KeyboardInterrupt as err:
+        except KeyboardInterrupt:
             utils.log_output("\nStopping server... ")
             try: utils.stop_server(client_socket, server_socket)
-            except UnboundLocalError as err:
+            except UnboundLocalError:
                 utils.log_output("`client_socket` not bound. Was stopping anyways.")
             break
         except Exception as err:
