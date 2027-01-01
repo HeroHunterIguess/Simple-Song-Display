@@ -7,7 +7,7 @@ import subprocess, utils, reference, config
 from pathlib import Path
 
 # Get username
-username = str(subprocess.run("whoami", shell=True, capture_output=True, text=True).stdout.strip())
+username = str(subprocess.run("whoami", shell=True, capture_output=True, text=True, check=False).stdout.strip())
 
 # Setup stuff based on display mode
 direct = False
